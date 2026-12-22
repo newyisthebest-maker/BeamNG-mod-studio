@@ -1,12 +1,12 @@
   <div align="center">
 
-# 🚗 BeamNG AI Mod Creator
+#  BeamNG AI Mod Creator
 
 ### Create. Design. Generate. Drive.
 
 An AI-powered tool designed to make creating custom BeamNG.drive mods easier than ever.
 
-![Blueprint Creator](0288d6afa011ccb84f0273b0e2ee5aab2e601310ba2b50f04554c0bf95323362.png)
+![image.png)
 
 ---
 
@@ -66,11 +66,11 @@ Explore tools for creating custom BeamNG maps.
 
 ### Blueprint Creator
 
-![Blueprint Creator](docs/images/blueprint-creator.png)
+![Blueprint Creator](0288d6afa011ccb84f0273b0e2ee5aab2e601310ba2b50f04554c0bf95323362.png)
 
-### Vehicle Creator
+### Main ui
 
-![Vehicle Creator](docs/images/vehicle-creator.png)
+![Vehicle Creator](imagew.png)
 
 *More screenshots will be added as development continues.*
 
