@@ -1,8 +1,8 @@
   <div align="center">
 
-#  BeamNG AI Mod Creator
+# BEAMNG AI MOD CREATOR
 
-### Create. Design. Generate. Drive.
+### CREATE. DESIGN. GENERATE. DRIVE.
 
 An AI-powered tool designed to make creating custom BeamNG.drive mods easier than ever.
 
@@ -10,7 +10,7 @@ An AI-powered tool designed to make creating custom BeamNG.drive mods easier tha
 
 ---
 
-## 🚗 About the Project
+## ABOUT THE PROJECT
 
 This project aims to make creating custom BeamNG.drive mods simple and accessible to everyone, even if you don't have extensive experience with 3D modeling, vehicle development, or JBeam physics.
 
@@ -20,41 +20,41 @@ The goal is to make it possible for anyone to bring their ideas to life in BeamN
 
 ---
 
-## ✨ Features & Goals
+## FEATURES & GOALS
 
-**AI Blueprint Recreation**
+**AI BLUEPRINT RECREATION**
 
 Analyze vehicle blueprints and recreate their dimensions, shapes, and designs.
 
-**Custom Vehicle Creation**
+**CUSTOM VEHICLE CREATION**
 
 Make completely custom vehicles without being limited to premade templates.
 
-**3D Model Support**
+**3D MODEL SUPPORT**
 
 Import existing 3D models, including Blender projects.
 
-**Vehicle Recognition**
+**VEHICLE RECOGNITION**
 
 Identify real-world vehicles and research their specifications.
 
-**JBeam Generation**
+**JBEAM GENERATION**
 
 Generate custom JBeam structures and vehicle physics.
 
-**Realistic Crash Physics**
+**REALISTIC CRASH PHYSICS**
 
 Work toward realistic deformation and crash behavior.
 
-**Custom Engines & Components**
+**CUSTOM ENGINES & COMPONENTS**
 
 Create engines and other mechanical components.
 
-**Aircraft Support**
+**AIRCRAFT SUPPORT**
 
 Work toward supporting planes and helicopters.
 
-**Map Creation**
+**MAP CREATION**
 
 Explore tools for creating custom BeamNG maps.
 
@@ -62,13 +62,13 @@ Explore tools for creating custom BeamNG maps.
 
 ---
 
-## 🖼️ Screenshots & Preview
+## SCREENSHOTS & PREVIEW
 
-### Blueprint Creator
+### BLUEPRINT CREATOR
 
 ![Blueprint Creator](0288d6afa011ccb84f0273b0e2ee5aab2e601310ba2b50f04554c0bf95323362.png)
 
-### Main ui
+### MAIN UI
 
 ![Main UI](image.png)
 
@@ -76,7 +76,7 @@ Explore tools for creating custom BeamNG maps.
 
 ---
 
-## 🛠️ Development
+## DEVELOPMENT
 
 This project is actively being developed, so expect changes, improvements, and potentially some bugs along the way.
 
@@ -86,42 +86,48 @@ A lot of the code has been written with the help of AI, so there may be some unu
 
 ---
 
-## ⚠️ Known Issues
+## KNOWN ISSUES
 
-This section is here to keep track of bugs and problems that have been discovered.
+Known issues currently being addressed:
 
-Add known issues below as they are found:
+**1. SHAKY MOLDING AND BODY BUMPS**
 
-- [ ] 
-- [ ] 
-- [ ] 
+Generated bodywork may have uneven molding or visible bumps.
+
+**2. PAINT MISMATCH OR BLACK PAINT**
+
+Paint may not match the selected color or may render black.
+
+**3. MISALIGNED SQUARE WINDOWS**
+
+Square windows may appear out of place.
 
 If you find a bug, feel free to report it so it can be investigated and fixed.
 
 ---
 
-## 🤝 Collaboration
+## COLLABORATION
 
 Anyone interested in collaborating on this project **must email me beforehand** so I can verify you.
 
-📧 **[Newyisthebest@gmail.com](mailto:Newyisthebest@gmail.com)**
+**[Newyisthebest@gmail.com](mailto:Newyisthebest@gmail.com)**
 
 Please don't start contributing or modifying the project without getting in contact first.
 
 ---
 
-## 📌 Disclaimer
+## DISCLAIMER
 
 This is an independent community project and is not officially affiliated with, endorsed by, or associated with BeamNG GmbH or BeamNG.drive.
 
 ---
 
-# 🎮 Have Fun!
+# HAVE FUN!
 
 Thanks for checking out the project!
 
 Whether you're here to experiment, create something cool, or help improve the project, I hope you have fun with it.
 
-**Have fun with it! 🚗💥**
+**HAVE FUN WITH IT!**
 
 </div>
