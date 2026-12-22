@@ -20,7 +20,7 @@ The goal is to make it possible for anyone to bring their ideas to life in BeamN
 
 ---
 
-## FEATURES & GOALS
+## 🟠 FEATURES & GOALS
 
 **AI BLUEPRINT RECREATION**
 
@@ -62,7 +62,7 @@ Explore tools for creating custom BeamNG maps.
 
 ---
 
-## SCREENSHOTS & PREVIEW
+## 🟠 SCREENSHOTS & PREVIEW
 
 ### BLUEPRINT CREATOR
 
@@ -86,7 +86,7 @@ A lot of the code has been written with the help of AI, so there may be some unu
 
 ---
 
-## KNOWN ISSUES
+## 🟠 KNOWN ISSUES
 
 Known issues currently being addressed:
 
