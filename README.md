@@ -6,7 +6,7 @@
 
 An AI-powered tool designed to make creating custom BeamNG.drive mods easier than ever.
 
-![Blueprint Creator](docs/images/blueprint-creator.png)
+![Blueprint Creator](0288d6afa011ccb84f0273b0e2ee5aab2e601310ba2b50f04554c0bf95323362.png)
 
 ---
 
