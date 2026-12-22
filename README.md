@@ -6,7 +6,7 @@
 
 An AI-powered tool designed to make creating custom BeamNG.drive mods easier than ever.
 
-![image.png)
+![BeamNG Mod Studio](image.png)
 
 ---
 
@@ -70,7 +70,7 @@ Explore tools for creating custom BeamNG maps.
 
 ### Main ui
 
-![Vehicle Creator](imagew.png)
+![Main UI](image.png)
 
 *More screenshots will be added as development continues.*
 
