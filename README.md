@@ -108,8 +108,8 @@ Follow these guidelines so contributors can continue the project without creatin
 
 - **Prioritize issues.** Fix items in the Known Issues section first. After those are addressed, work on open reports from the repository's GitHub Issues page.
 - **Maintain the issue lists.** Add current known problems to the Known Issues section and remove entries when they are fixed or no longer relevant. Delete outdated or resolved reports from the GitHub Issues tab.
-- **Check the work status first.** Do not start until the status at the bottom of this README says `idle` and the previous contributor has published both their source changes and the matching build. If it says `making progress`, or either the source or build has not been published, do not start or continue project work; coordinate with the person who claimed it and wait. This keeps everyone on the same features and prevents one build from accidentally losing another build's changes.
-- **Claim and release the lock.** Before starting, change `idle` to `making progress`. Keep it that way while working. When finished, publish the source changes and matching build for everyone, then set the status back to `idle`. Do not set it to `idle` before both are published.
+- **Check the work status first.** Do not start until the status at the bottom of this README says `IDLE` and the previous contributor has published both their source changes and the matching build. If it says `IN PROGRESS`, or either the source or build has not been published, do not start or continue project work; coordinate with the person who claimed it and wait. This keeps everyone on the same features and prevents one build from accidentally losing another build's changes.
+- **Claim and release the lock.** Before starting, change `IDLE` to `IN PROGRESS`. Keep it that way while working. When finished, publish the source changes and matching build for everyone, then set the status back to `IDLE`. Do not set it to `IDLE` before both are published.
 - **Keep changes general.** Make blueprint-driven improvements that work across different vehicles. Avoid vehicle-specific dimensions, names, donor assumptions, or special cases.
 - **Preserve the project's constraints.** Keep the app free and usable offline; do not add paid services, API keys, or subscriptions. Build only for Windows as a self-contained, single-file x64 executable.
 - **Protect game assets.** Any locally installed BeamNG.drive donor vehicles are read-only reference material at runtime. Never modify game files or bundle BeamNG assets with the application.
@@ -146,13 +146,12 @@ Whether you're here to experiment, create something cool, or help improve the pr
 
 **HAVE FUN WITH IT!**
 
-CURRENT WORKFLOW:
-
-IDLE
-
-IDLE=FREE TO WORK
-
-IN PROGRESS= WAIT FOR NEXT BUILD
 </div>
 
+## CONTRIBUTOR STATUS
 
+> **CURRENT WORKFLOW: IDLE**
+>
+> **IDLE = FREE TO WORK**
+>
+> **IN PROGRESS = WAIT FOR NEXT BUILD**
