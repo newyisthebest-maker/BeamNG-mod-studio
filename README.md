@@ -157,6 +157,9 @@ Whether you're here to experiment, create something cool, or help improve the pr
 > **IN PROGRESS = WAIT FOR NEXT BUILD**
 >
 > thank you any contributors helping with this project this means alot!
+>
+>
+>  this project was made by NTFZ games on youtube and has been licenced. any copies will be taken down.
 
 
 
@@ -164,6 +167,4 @@ Whether you're here to experiment, create something cool, or help improve the pr
 
 
 
-<div align="center">
-this project was made by NTFZ games on youtube and has been licenced. any copies will be taken down.
-</div>
+
