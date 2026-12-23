@@ -84,6 +84,21 @@ A lot of the code has been written with the help of AI, so there may be some unu
 
 **Don't be surprised lol.**
 
+## BUILD & CONTRIBUTOR GUIDELINES
+
+Follow these guidelines so contributors can continue the project without creating conflicting builds:
+
+- **Check the work status first.** Do not start until the status at the bottom of this README says `idle` and the previous contributor has published both their source changes and the matching build. If it says `making progress`, or either the source or build has not been published, do not start or continue project work; coordinate with the person who claimed it and wait. This keeps everyone on the same features and prevents one build from accidentally losing another build's changes.
+- **Claim and release the lock.** Before starting, change `idle` to `making progress`. Keep it that way while working. When finished, publish the source changes and matching build for everyone, then set the status back to `idle`. Do not set it to `idle` before both are published.
+- **Keep changes general.** Make blueprint-driven improvements that work across different vehicles. Avoid vehicle-specific dimensions, names, donor assumptions, or special cases.
+- **Preserve the project's constraints.** Keep the app free and usable offline; do not add paid services, API keys, or subscriptions. Build only for Windows as a self-contained, single-file x64 executable.
+- **Protect game assets.** Any locally installed BeamNG.drive donor vehicles are read-only reference material at runtime. Never modify game files or bundle BeamNG assets with the application.
+- **Replace fixtures cleanly.** When replacing body fixtures such as lights, grilles, exhausts, spoilers, or wheels, remove the old fixture and fit the replacement to the body's contour rather than layering a flat piece over it.
+- **Keep the established UI.** Preserve the dark-charcoal and BeamNG-orange visual style, with clean status text below the progress bar and no log dropdown button.
+- **Validate within the project workflow.** Do not run the app, UI screenshot checks, or test suites. Compile Python scripts for syntax, then build/publish the Windows executable. Do not produce Linux builds.
+- **Keep generated results reproducible.** When changing the Blender morph pipeline, update its cache version so stale generated models are not reused. Use the latest run diagnostics and preview when investigating a reported visual issue.
+- **Hand off clearly.** Summarize what changed, what was built, and any remaining issues so the next contributor can pick up without guessing.
+
 ---
 
 ## 🟠 KNOWN ISSUES
@@ -131,3 +146,5 @@ Whether you're here to experiment, create something cool, or help improve the pr
 **HAVE FUN WITH IT!**
 
 </div>
+
+idle
