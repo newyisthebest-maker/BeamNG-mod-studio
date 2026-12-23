@@ -156,4 +156,4 @@ Whether you're here to experiment, create something cool, or help improve the pr
 >
 > **IN PROGRESS = WAIT FOR NEXT BUILD**
 >
-> thank any contributors helping with this project this means alot!
+> thank you any contributors helping with this project this means alot!
