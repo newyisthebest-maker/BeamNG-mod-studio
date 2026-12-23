@@ -146,8 +146,11 @@ Whether you're here to experiment, create something cool, or help improve the pr
 
 **HAVE FUN WITH IT!**
 
-
+CURRENT WORKFLOW:
 IDLE
+
+IDLE=FREE TO WORK
+IN PROGRESS= WAIT FOR NEXT BUILD
 </div>
 
 
