@@ -1,6 +1,6 @@
   <div align="center">
 
-# BEAMNG AI MOD CREATOR
+# BEAMNG AI MOD STUDIO
 
 ### CREATE. DESIGN. GENERATE. DRIVE.
 
