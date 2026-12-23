@@ -115,6 +115,7 @@ Follow these guidelines so contributors can continue the project without creatin
 - **Protect game assets.** Any locally installed BeamNG.drive donor vehicles are read-only reference material at runtime. Never modify game files or bundle BeamNG assets with the application.
 - **Replace fixtures cleanly.** When replacing body fixtures such as lights, grilles, exhausts, spoilers, or wheels, remove the old fixture and fit the replacement to the body's contour rather than layering a flat piece over it.
 - **Keep the established UI.** Preserve the dark-charcoal and BeamNG-orange visual style, with clean status text below the progress bar and no log dropdown button.
+- **Do not publish broken builds.** Confirm the Windows build and publish steps complete successfully before sharing a build. If either fails or validation finds a problem, fix it and rebuild before publishing. A contributor who causes two broken builds will be removed as a contributor.
 - **Validate within the project workflow.** Do not run the app, UI screenshot checks, or test suites. Compile Python scripts for syntax, then build/publish the Windows executable. Do not produce Linux builds.
 - **Keep generated results reproducible.** When changing the Blender morph pipeline, update its cache version so stale generated models are not reused. Use the latest run diagnostics and preview when investigating a reported visual issue.
 - **Hand off clearly.** Summarize what changed, what was built, and any remaining issues so the next contributor can pick up without guessing.
