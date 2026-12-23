@@ -155,3 +155,5 @@ Whether you're here to experiment, create something cool, or help improve the pr
 > **IDLE = FREE TO WORK**
 >
 > **IN PROGRESS = WAIT FOR NEXT BUILD**
+>
+> thank any contributors helping with this project this means alot!
