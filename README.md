@@ -160,4 +160,10 @@ Whether you're here to experiment, create something cool, or help improve the pr
 
 
 
+
+
+
+
+<div align="center">
 this project was made by NTFZ games on youtube and has been licenced. any copies will be taken down.
+</div>
