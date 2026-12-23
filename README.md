@@ -6,7 +6,8 @@
 
 An AI-powered tool designed to make creating custom BeamNG.drive mods easier than ever.
 
-![BeamNG Mod Studio](image.png)
+  <img src="image.png" alt="BeamNG Mod Studio main interface" width="960">
+  </div>
 
 ---
 
@@ -66,11 +67,11 @@ Explore tools for creating custom BeamNG maps.
 
 ### BLUEPRINT CREATOR
 
-![Blueprint Creator](0288d6afa011ccb84f0273b0e2ee5aab2e601310ba2b50f04554c0bf95323362.png)
+<img src="blueprint-creator.png" alt="Blueprint Creator interface" width="960">
 
 ### MAIN UI
 
-![Main UI](image.png)
+<img src="image.png" alt="BeamNG Mod Studio main interface" width="960">
 
 *More screenshots will be added as development continues.*
 
