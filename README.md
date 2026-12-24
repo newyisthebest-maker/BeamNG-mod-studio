@@ -1,5 +1,4 @@
- 
- <div align="center">
+<div align="center">
 # BEAMNG MOD STUDIO
 
 ### CREATE. DESIGN. GENERATE. DRIVE.
@@ -7,7 +6,6 @@
 An AI-powered tool designed to make creating custom BeamNG.drive mods easier than ever.
 
   <img src="image.png" alt="BeamNG Mod Studio main interface" width="960">
-  </div>
 
 ---
 
@@ -146,8 +144,6 @@ Thanks for checking out the project!
 Whether you're here to experiment, create something cool, or help improve the project, I hope you have fun with it.
 
 **HAVE FUN WITH IT!**
-</div>
-
 
 ## CONTRIBUTOR STATUS
 
@@ -162,6 +158,7 @@ Whether you're here to experiment, create something cool, or help improve the pr
 >
 >  this project was made by NTFZ games on youtube and has been licenced. any copies will be taken down.
 
+</div>
 
 
 
