@@ -1,5 +1,5 @@
-  <div align="center">
-
+ 
+ <div align="center">
 # BEAMNG MOD STUDIO
 
 ### CREATE. DESIGN. GENERATE. DRIVE.
@@ -146,8 +146,8 @@ Thanks for checking out the project!
 Whether you're here to experiment, create something cool, or help improve the project, I hope you have fun with it.
 
 **HAVE FUN WITH IT!**
-
 </div>
+
 
 ## CONTRIBUTOR STATUS
 
