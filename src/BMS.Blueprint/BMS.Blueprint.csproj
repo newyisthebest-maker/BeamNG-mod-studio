@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BMS.Blueprint</RootNamespace>
+    <AssemblyName>BMS.Blueprint</AssemblyName>
+    <Authors>Trey Hartle</Authors>
+    <Company>NTFZ Games / Trey Hartle</Company>
+    <Product>BeamNG Mod Studio</Product>
+    <Copyright>Copyright (c) 2026 Trey Hartle (NTFZ Games). All Rights Reserved.</Copyright>
+    <Description>Local 4-view blueprint sheet importer, crop detection, watermark thresholding, and millimeter calibration.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 2.1.x is Apache-2.0. ImageSharp 3+ blocks Release builds without a commercial license key. -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="2.1.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="local_3d_gen.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BMS.Geometry\BMS.Geometry.csproj" />
+  </ItemGroup>
+</Project>

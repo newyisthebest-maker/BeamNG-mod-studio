@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BMS.ScriptingAI</RootNamespace>
+    <AssemblyName>BMS.ScriptingAI</AssemblyName>
+    <Authors>Trey Hartle</Authors>
+    <Company>NTFZ Games / Trey Hartle</Company>
+    <Product>BeamNG Mod Studio</Product>
+    <Copyright>Copyright (c) 2026 Trey Hartle (NTFZ Games). All Rights Reserved.</Copyright>
+    <Description>Local deterministic design-command parser. No network, no LLM, no paid AI service.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BMS.Core\BMS.Core.csproj" />
+    <ProjectReference Include="..\BMS.Geometry\BMS.Geometry.csproj" />
+    <ProjectReference Include="..\BMS.Components\BMS.Components.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Authors>Trey Hartle</Authors>
+    <Company>NTFZ Games / Trey Hartle</Company>
+    <Product>BeamNG Mod Studio</Product>
+    <Copyright>Copyright (c) 2026 Trey Hartle (NTFZ Games). All Rights Reserved.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
+    <PackageReference Include="xunit" Version="2.4.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector" Version="6.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="SixLabors.ImageSharp" Version="2.1.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BMS.App\BMS.App.csproj" />
+    <ProjectReference Include="..\..\src\BMS.Core\BMS.Core.csproj" />
+    <ProjectReference Include="..\..\src\BMS.Geometry\BMS.Geometry.csproj" />
+    <ProjectReference Include="..\..\src\BMS.JBeam\BMS.JBeam.csproj" />
+    <ProjectReference Include="..\..\src\BMS.Blueprint\BMS.Blueprint.csproj" />
+    <ProjectReference Include="..\..\src\BMS.Components\BMS.Components.csproj" />
+  </ItemGroup>
+
+</Project>

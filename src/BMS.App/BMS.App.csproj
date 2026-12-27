@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BMS.App</RootNamespace>
+    <AssemblyName>BeamNGModStudio</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <Version>1.0.0</Version>
+    <Authors>Trey Hartle</Authors>
+    <Company>NTFZ Games / Trey Hartle</Company>
+    <Product>BeamNG Mod Studio</Product>
+    <Copyright>Copyright (c) 2026 Trey Hartle (NTFZ Games). All Rights Reserved.</Copyright>
+    <Description>Free, open-source Windows studio for building BeamNG.drive mods from scratch.</Description>
+    <ApplicationTitle>BeamNG Mod Studio</ApplicationTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+    <!-- 2.1.x stays Apache-2.0. ImageSharp 3+ blocks Release builds without a commercial license key. -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="2.1.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\Models\*.glb" />
+    <AvaloniaResource Include="Assets\hirochi_apex_gt_example.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BMS.Core\BMS.Core.csproj" />
+    <ProjectReference Include="..\BMS.Geometry\BMS.Geometry.csproj" />
+    <ProjectReference Include="..\BMS.Blueprint\BMS.Blueprint.csproj" />
+    <ProjectReference Include="..\BMS.Components\BMS.Components.csproj" />
+    <ProjectReference Include="..\BMS.ScriptingAI\BMS.ScriptingAI.csproj" />
+    <ProjectReference Include="..\BMS.JBeam\BMS.JBeam.csproj" />
+    <ProjectReference Include="..\BMS.Viewport\BMS.Viewport.csproj" />
+    <ProjectReference Include="..\BMS.Map\BMS.Map.csproj" />
+  </ItemGroup>
+</Project>

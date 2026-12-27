@@ -1,0 +1,663 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vp="using:BMS.Viewport"
+        xmlns:local="using:BMS.App"
+        x:Class="BMS.App.MainWindow"
+        Title="BeamNG Mod Studio"
+        Width="1500" Height="940"
+        MinWidth="1180" MinHeight="740"
+        Background="#111317">
+  <Grid>
+    <DockPanel>
+      <Border x:Name="TopBar" DockPanel.Dock="Top" Background="#111317" Padding="16,10" IsVisible="False">
+        <Grid ColumnDefinitions="*,Auto,*">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="HomeButton" Content="← HOME" Classes="pill" />
+            <Button x:Name="UndoButton" Content="UNDO" Classes="pill" />
+            <Button x:Name="RedoButton" Content="REDO" Classes="pill" />
+            <Button x:Name="SaveButton" Content="SAVE" Classes="pill" />
+            <Button x:Name="StudioMoldButton" Content="MOLD" Classes="pill" IsVisible="False" />
+            <Button x:Name="StudioFixturesButton" Content="FIXTURES" Classes="pill" IsVisible="False" />
+            <Button x:Name="StudioPaintButton" Content="PAINT" Classes="pill" IsVisible="False" />
+            <Button x:Name="OpenInBlenderButton" Content="Open in Blender" Classes="pill" IsVisible="False" />
+            <Button x:Name="RenderShowroomButton" Content="Render Showroom Shot" Classes="pill" IsVisible="False" />
+            <Button x:Name="BlueprintGuidesButton" Content="Show Blueprint Guides" Classes="pill" IsVisible="False" />
+          </StackPanel>
+          <TextBlock x:Name="WorkspaceTitle" Grid.Column="1" Text="BEAMNG MOD STUDIO" Foreground="#F3F5F8" FontWeight="Bold" LetterSpacing="1.2" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button x:Name="TopView3D" Content="3D" Classes="pill" />
+            <Button x:Name="TopViewFront" Content="FRONT" Classes="pill" />
+            <Button x:Name="TopViewSide" Content="SIDE" Classes="pill" />
+            <Button x:Name="TopViewTop" Content="TOP" Classes="pill" />
+            <Button x:Name="TopExportButton" Content="EXPORT MOD" Classes="accent" />
+            <Button x:Name="CommandsToggle" Content="COMMANDS" Classes="pill" />
+            <StackPanel x:Name="AdvancedFileButtons" Orientation="Horizontal">
+              <Button x:Name="NewButton" Content="New" />
+              <Button x:Name="OpenButton" Content="Open" />
+              <Button x:Name="SaveAsButton" Content="Save As" />
+              <Button x:Name="ImportModelButton" Content="Import 3D Model" />
+              <Button x:Name="ExportObjButton" Content="Export OBJ" />
+              <Button x:Name="ImportBlueprintButton" Content="Import Blueprint Sheet" />
+            </StackPanel>
+            <ComboBox x:Name="ModeBox" Width="120" SelectedIndex="0" IsVisible="False">
+              <ComboBoxItem>Simple</ComboBoxItem>
+              <ComboBoxItem>Advanced</ComboBoxItem>
+              <ComboBoxItem>Expert</ComboBoxItem>
+            </ComboBox>
+            <Button x:Name="TutorialButton" Content="Tutorial" IsVisible="False" />
+            <Button x:Name="SettingsButton" Content="Settings" IsVisible="False" />
+            <Button x:Name="LicenseButton" Content="License" IsVisible="False" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border DockPanel.Dock="Bottom" Background="#111317" Padding="12,6">
+        <DockPanel>
+          <TextBlock x:Name="StatusText" Classes="muted" VerticalAlignment="Center" />
+        </DockPanel>
+      </Border>
+
+      <Border x:Name="AdvancedToolsBar" DockPanel.Dock="Top" Background="#181A20" Padding="8,4" IsVisible="False">
+        <WrapPanel>
+          <Button x:Name="OpenJBeamTab" Content="JBeam &amp; Physics" />
+          <Button x:Name="OpenCrashTab" Content="Crash Lab" />
+          <Button x:Name="OpenExportTab" Content="Mod Exporter" />
+          <Button x:Name="OpenEngineTab" Content="Engine &amp; Mechanical" />
+          <Button x:Name="OpenAircraftTab" Content="Aircraft &amp; Specialized" />
+          <Button x:Name="OpenMapTab" Content="Map Studio" />
+        </WrapPanel>
+      </Border>
+
+      <Border x:Name="AutomationBar" DockPanel.Dock="Top" Background="#1C2836" Padding="8,6" IsVisible="False">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="AutomationBack" Content="← Back" />
+            <Button x:Name="AutomationNext" Content="Next Step →" Classes="accent" />
+          </StackPanel>
+          <TextBlock x:Name="AutomationStepLabel" VerticalAlignment="Center" Foreground="#F4F6F8" FontSize="15" Text="1. Pick Body" />
+        </DockPanel>
+      </Border>
+
+      <TabControl x:Name="WorkspaceTabs" Margin="6">
+        <TabItem x:Name="TabDesigner" Header="Vehicle Designer">
+          <Grid ColumnDefinitions="320,*,330">
+            <Border x:Name="DesignerLeft" Grid.Column="0" Classes="panel" Margin="0,0,6,0">
+              <ScrollViewer>
+                <StackPanel Margin="8" Spacing="6">
+                  <StackPanel x:Name="AutomationHost" Spacing="6" IsVisible="False" />
+                  <Border x:Name="BeginnerHint" Background="#1C2836" Padding="8" CornerRadius="4">
+                    <TextBlock TextWrapping="Wrap" Text="Beginner mode keeps the numbers out of the way. Create a shape, move it with the simple buttons, then set its category and material on the right." />
+                  </Border>
+
+                  <Expander x:Name="CreateSection" Header="1. Create" IsExpanded="True">
+                    <StackPanel Spacing="4" Margin="0,6,0,0">
+                      <TextBlock Classes="muted" TextWrapping="Wrap" Text="Draw a closed outline, or start from a simple shape. Saved profiles can be lofted into a smooth surface." />
+                      <local:SketchCanvas x:Name="Sketch" Height="170" />
+                      <StackPanel Orientation="Horizontal">
+                        <Button x:Name="CloseLoopButton" Content="Close Loop" ToolTip.Tip="Close the sketch so it can be extruded or saved." />
+                        <Button x:Name="ClearSketchButton" Content="Clear" />
+                      </StackPanel>
+                      <StackPanel x:Name="AdvancedCreateFields" Spacing="4">
+                        <Grid ColumnDefinitions="*,*">
+                          <StackPanel Grid.Column="0" Margin="0,0,4,0">
+                            <TextBlock Text="Depth (m)" Classes="muted" />
+                            <TextBox x:Name="DepthBox" Text="0.40" />
+                          </StackPanel>
+                          <StackPanel Grid.Column="1">
+                            <TextBlock Text="Bevel (m)" Classes="muted" />
+                            <TextBox x:Name="BevelBox" Text="0" />
+                          </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Extrude axis" Classes="muted" />
+                        <ComboBox x:Name="AxisBox" SelectedIndex="2" HorizontalAlignment="Stretch">
+                          <ComboBoxItem>X — side silhouette</ComboBoxItem>
+                          <ComboBoxItem>Y — front profile</ComboBoxItem>
+                          <ComboBoxItem>Z — footprint up</ComboBoxItem>
+                        </ComboBox>
+                        <TextBlock Text="Profile station (m)" Classes="muted" />
+                        <TextBox x:Name="StationBox" Text="0" />
+                        <ComboBox x:Name="ProfilePlaneBox" SelectedIndex="0" HorizontalAlignment="Stretch">
+                          <ComboBoxItem>Cross-section — X and Z</ComboBoxItem>
+                          <ComboBoxItem>Side — Y and Z</ComboBoxItem>
+                          <ComboBoxItem>Top — X and Y</ComboBoxItem>
+                        </ComboBox>
+                        <CheckBox x:Name="OpenPathBox" Content="Save as an open path for Sweep Dash" />
+                      </StackPanel>
+                      <Button x:Name="ExtrudeSketchButton" Content="Make 3D from Drawing" Classes="accent" HorizontalAlignment="Stretch" ToolTip.Tip="Extrude the closed sketch into an editable mesh." />
+                      <StackPanel Orientation="Horizontal">
+                        <Button x:Name="BoxButton" Content="Box" />
+                        <Button x:Name="PlaneButton" Content="Plane" />
+                        <Button x:Name="CylinderButton" Content="Cylinder" />
+                      </StackPanel>
+                      <WrapPanel>
+                        <Button x:Name="ChipSedan" Content="Create Sedan" ToolTip.Tip="Loft a generic sedan shell. This is generated, not a premade car." />
+                        <Button x:Name="ChipCoupe" Content="Create Coupe" />
+                        <Button x:Name="ChipTruck" Content="Create Truck" />
+                      </WrapPanel>
+                      <Button x:Name="SaveProfileButton" Content="Save Profile" HorizontalAlignment="Stretch" ToolTip.Tip="Store the current sketch as a loft or sweep profile." />
+                      <TextBlock x:Name="ProfileCountLabel" Classes="muted" Text="No saved profiles." />
+                      <Button x:Name="LoftButton" Content="Loft Profiles" Classes="accent" HorizontalAlignment="Stretch" ToolTip.Tip="Loft two or more saved profiles into an editable quad mesh." />
+                      <Button x:Name="SweepButton" Content="Sweep Dash" HorizontalAlignment="Stretch" ToolTip.Tip="Sweep the latest closed profile along the latest open path." />
+                      <Button x:Name="ClearProfilesButton" Content="Clear Saved Profiles" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                  </Expander>
+
+                  <Expander x:Name="ShapeSection" Header="2. Move &amp; Shape" IsExpanded="True">
+                    <StackPanel Spacing="4" Margin="0,6,0,0">
+                      <WrapPanel>
+                        <Button x:Name="ObjectModeButton" Content="Object Mode" />
+                        <Button x:Name="VertexModeButton" Content="Vertex Mode" />
+                        <Button x:Name="MoldModeButton" Content="Mold / Sculpt" Classes="accent" ToolTip.Tip="Grab, inflate, smooth, or flatten the mesh with the mouse." />
+                      </WrapPanel>
+                      <CheckBox x:Name="SymmetryBox" Content="Symmetry X" />
+                      <StackPanel x:Name="MoldPanel" Spacing="4" IsVisible="False">
+                        <TextBlock Classes="muted" TextWrapping="Wrap" Text="Left-drag on the mesh to mold it. Right-drag still orbits, Shift+Right-drag pans, and scroll zooms. [ and ] change the brush size." />
+                        <WrapPanel>
+                          <Button x:Name="BrushGrabButton" Content="Grab" Classes="accent" />
+                          <Button x:Name="BrushInflateButton" Content="Inflate" />
+                          <Button x:Name="BrushSmoothButton" Content="Smooth" />
+                          <Button x:Name="BrushFlattenButton" Content="Flatten" />
+                        </WrapPanel>
+                        <TextBlock x:Name="BrushRadiusLabel" Classes="muted" Text="Brush radius 0.35 m" />
+                        <Slider x:Name="BrushRadiusSlider" Minimum="0.1" Maximum="1.5" Value="0.35" />
+                        <TextBlock x:Name="BrushStrengthLabel" Classes="muted" Text="Strength 0.55" />
+                        <Slider x:Name="BrushStrengthSlider" Minimum="0.05" Maximum="1" Value="0.55" />
+                        <CheckBox x:Name="PushInBox" Content="Push In (or hold Shift while inflating)" />
+                      </StackPanel>
+                      <WrapPanel x:Name="BeginnerShapePanel">
+                        <Button x:Name="NudgeLeftButton" Content="Left" ToolTip.Tip="Move the selection 0.1 m toward +X." />
+                        <Button x:Name="NudgeRightButton" Content="Right" />
+                        <Button x:Name="NudgeForwardButton" Content="Forward" />
+                        <Button x:Name="NudgeBackButton" Content="Back" />
+                        <Button x:Name="NudgeUpButton" Content="Up" />
+                        <Button x:Name="NudgeDownButton" Content="Down" />
+                        <Button x:Name="BeginnerRotateButton" Content="Turn 15°" />
+                        <Button x:Name="BeginnerBiggerButton" Content="Bigger" />
+                        <Button x:Name="BeginnerSmallerButton" Content="Smaller" />
+                      </WrapPanel>
+                      <StackPanel x:Name="AdvancedShapePanel" Spacing="4">
+                        <TextBlock Text="Move X Y Z (m)" Classes="muted" />
+                        <Grid ColumnDefinitions="*,*,*">
+                          <TextBox x:Name="MoveX" Grid.Column="0" Text="0" Margin="1" />
+                          <TextBox x:Name="MoveY" Grid.Column="1" Text="0" Margin="1" />
+                          <TextBox x:Name="MoveZ" Grid.Column="2" Text="0" Margin="1" />
+                        </Grid>
+                        <Button x:Name="ApplyMoveButton" Content="Apply Move" HorizontalAlignment="Stretch" />
+                        <TextBlock Text="Rotate X Y Z (deg)" Classes="muted" />
+                        <Grid ColumnDefinitions="*,*,*">
+                          <TextBox x:Name="RotX" Grid.Column="0" Text="0" Margin="1" />
+                          <TextBox x:Name="RotY" Grid.Column="1" Text="0" Margin="1" />
+                          <TextBox x:Name="RotZ" Grid.Column="2" Text="15" Margin="1" />
+                        </Grid>
+                        <Button x:Name="ApplyRotateButton" Content="Apply Rotate" HorizontalAlignment="Stretch" />
+                        <TextBlock Text="Scale X Y Z" Classes="muted" />
+                        <Grid ColumnDefinitions="*,*,*">
+                          <TextBox x:Name="ScaleX" Grid.Column="0" Text="1" Margin="1" />
+                          <TextBox x:Name="ScaleY" Grid.Column="1" Text="1" Margin="1" />
+                          <TextBox x:Name="ScaleZ" Grid.Column="2" Text="1" Margin="1" />
+                        </Grid>
+                        <Button x:Name="ApplyScaleButton" Content="Apply Scale" HorizontalAlignment="Stretch" />
+                        <StackPanel Orientation="Horizontal">
+                          <Button x:Name="SelectAllVertsButton" Content="Select All Verts" />
+                          <Button x:Name="ClearVertsButton" Content="Clear Verts" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                          <Button x:Name="SelectTopButton" Content="Select Top Faces" />
+                          <Button x:Name="ExtrudeFacesButton" Content="Extrude Faces" />
+                        </StackPanel>
+                        <TextBlock Text="Cut opening" Classes="muted" />
+                        <Grid ColumnDefinitions="*,*">
+                          <TextBox x:Name="CutWidthBox" Grid.Column="0" Text="0.70" Watermark="Width m" Margin="1" />
+                          <TextBox x:Name="CutHeightBox" Grid.Column="1" Text="0.35" Watermark="Height m" Margin="1" />
+                        </Grid>
+                        <TextBox x:Name="CutRadiusBox" Text="0.34" Watermark="Radius m" />
+                        <ComboBox x:Name="CutPlaneAxisBox" SelectedIndex="0" HorizontalAlignment="Stretch">
+                          <ComboBoxItem>Plane X</ComboBoxItem>
+                          <ComboBoxItem>Plane Y</ComboBoxItem>
+                          <ComboBoxItem>Plane Z</ComboBoxItem>
+                        </ComboBox>
+                        <TextBox x:Name="CutPlaneOffsetBox" Text="0" Watermark="Plane offset m" />
+                      </StackPanel>
+                      <Button x:Name="MirrorButton" Content="Mirror X" HorizontalAlignment="Stretch" />
+                      <WrapPanel>
+                        <Button x:Name="CutWindowButton" Content="Cut Window" ToolTip.Tip="Carve a window opening in the selected mesh." />
+                        <Button x:Name="CutArchButton" Content="Cut Wheel Arch" />
+                        <Button x:Name="CutBoxButton" Content="Cut Box" />
+                        <Button x:Name="CutCylinderButton" Content="Cut Cylinder" />
+                        <Button x:Name="CutPlaneButton" Content="Cut Plane" />
+                      </WrapPanel>
+                      <TextBlock Text="Cabin wall (mm)" Classes="muted" />
+                      <TextBox x:Name="CabinThicknessBox" Text="60" />
+                      <Button x:Name="CabinOffsetButton" Content="Make Cabin Shell" HorizontalAlignment="Stretch" ToolTip.Tip="Offset the selected body inward to create an interior cabin shell." />
+                    </StackPanel>
+                  </Expander>
+
+                  <Expander x:Name="ViewSection" Header="3. View &amp; Cutaway" IsExpanded="False">
+                    <StackPanel Spacing="4" Margin="0,6,0,0">
+                      <TextBlock x:Name="CutawayLabel" Classes="muted" Text="Off" />
+                      <Slider x:Name="CutawaySlider" Minimum="0" Maximum="1" Value="0" />
+                      <CheckBox x:Name="HideRoofBox" Content="Hide Roof" />
+                      <CheckBox x:Name="HalfCarBox" Content="Half-Car Cutaway" />
+                      <CheckBox x:Name="GuidesBox" Content="Ergonomic Guides" ToolTip.Tip="Show a driver silhouette, sightline cone, and reach arcs. These are guides, not car parts." />
+                      <TextBlock Text="Guide scale" Classes="muted" />
+                      <Slider x:Name="GuideScaleSlider" Minimum="0.6" Maximum="1.4" Value="1" />
+                      <CheckBox x:Name="PokeBox" Content="Poke-Through Check" ToolTip.Tip="Highlight interior vertices that stick out of the body shell." />
+                      <CheckBox x:Name="MeasureBox" Content="Ruler Tool" ToolTip.Tip="Click two mesh points to measure the distance." />
+                      <TextBlock x:Name="MeasureLabel" Classes="muted" TextWrapping="Wrap" Text="Select an object to read its size." />
+                      <CheckBox x:Name="SnapBox" Content="Snap to Grid" />
+                      <Button x:Name="AlignGroundButton" Content="Align to Ground Z=0" HorizontalAlignment="Stretch" />
+                      <Button x:Name="CenterXButton" Content="Center on X=0" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                  </Expander>
+                </StackPanel>
+              </ScrollViewer>
+            </Border>
+
+            <DockPanel Grid.Column="1">
+              <Border x:Name="ViewportToolbar" DockPanel.Dock="Top" Classes="panel" Padding="4" Margin="0,0,0,4">
+                <StackPanel Orientation="Horizontal">
+                  <Button x:Name="ViewPersp" Content="3D" ToolTip.Tip="Perspective view" />
+                  <Button x:Name="ViewFront" Content="Front" />
+                  <Button x:Name="ViewSide" Content="Side" />
+                  <Button x:Name="ViewTop" Content="Top" />
+                  <Button x:Name="ViewRear" Content="Rear" />
+                  <Button x:Name="ShadeSolid" Content="Solid" />
+                  <Button x:Name="ShadeWire" Content="Wireframe" />
+                  <Button x:Name="ShadeXray" Content="X-Ray" />
+                  <Button x:Name="FrameButton" Content="Frame" />
+                  <Button x:Name="ViewportOpenBlenderButton" Content="Open in Blender" />
+                  <Button x:Name="ViewportShowroomButton" Content="Render Showroom Shot" />
+                  <CheckBox x:Name="GridBox" Content="Grid" IsChecked="True" VerticalAlignment="Center" Margin="8,0" />
+                  <CheckBox x:Name="AxesBox" Content="Axes" IsChecked="True" VerticalAlignment="Center" />
+                </StackPanel>
+              </Border>
+              <DockPanel x:Name="CommandDock" DockPanel.Dock="Bottom" IsVisible="False">
+                <StackPanel DockPanel.Dock="Bottom">
+                  <WrapPanel x:Name="CommandChips" Margin="0,0,0,4">
+                    <Button x:Name="BarSedan" Content="Create Sedan" />
+                    <Button x:Name="BarCoupe" Content="Create Coupe" />
+                    <Button x:Name="BarTruck" Content="Create Truck" />
+                    <Button x:Name="BarLowerRoof" Content="Lower Roof" />
+                    <Button x:Name="BarFlareRear" Content="Flare Rear" />
+                    <Button x:Name="BarMirror" Content="Mirror X" />
+                    <Button x:Name="BarClassify" Content="Auto-Classify" />
+                  </WrapPanel>
+                  <ListBox x:Name="SuggestionList" Height="0" IsVisible="False" />
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBox x:Name="CommandBox" Grid.Column="0" Watermark="Type a command, or use a button above — try: create sedan 4.6" />
+                    <Button x:Name="RunCommandButton" Grid.Column="1" Content="Run" Classes="accent" />
+                  </Grid>
+                  <DockPanel>
+                    <Button x:Name="ConsoleToggle" DockPanel.Dock="Right" Content="Console" />
+                    <TextBlock Text="Console / Output" Classes="muted" VerticalAlignment="Center" />
+                  </DockPanel>
+                  <ListBox x:Name="ConsoleList" Height="90" />
+                </StackPanel>
+              </DockPanel>
+              <DockPanel x:Name="DesignerViewportHost">
+                <Border x:Name="InteriorViewer" DockPanel.Dock="Right" Classes="panel" Width="220" Margin="6,0,0,0" IsVisible="False" Padding="8">
+                  <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                      <Button x:Name="InteriorViewerHide" DockPanel.Dock="Right" Content="Hide" />
+                      <TextBlock Text="Interior Reference" Classes="header" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <Button x:Name="InteriorViewerLoad" DockPanel.Dock="Bottom" Content="Load Photo" HorizontalAlignment="Stretch" />
+                    <ScrollViewer>
+                      <StackPanel x:Name="InteriorViewerHost" Spacing="6" />
+                    </ScrollViewer>
+                  </DockPanel>
+                </Border>
+              <Grid x:Name="ViewportStage" DragDrop.AllowDrop="True">
+                <vp:StudioViewport x:Name="Viewport" />
+                <TextBlock x:Name="EmptyHint" IsVisible="False" Text="Empty workspace"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9AA3AD" IsHitTestVisible="False" />
+                <TextBlock x:Name="RendererLabel" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Top" Foreground="#9AA3AD" IsHitTestVisible="False" IsVisible="False" />
+                <Border x:Name="ViewportLegend" Classes="legend" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10" IsHitTestVisible="False">
+                  <TextBlock x:Name="ViewportLegendText" Text="Right-drag to rotate  ·  Scroll to zoom  ·  Left-drag to mold" Foreground="#D5DBE1" FontSize="11" />
+                </Border>
+                <Border x:Name="FixtureFloatBar" Classes="panel" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,10,10,42" Padding="8" IsVisible="False">
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Button x:Name="FixtureDragButton" Content="Drag on Body" />
+                    <Button x:Name="FixtureSizeDown" Content="-" />
+                    <Slider x:Name="FixtureSizeSlider" Width="90" Minimum="0.5" Maximum="1.8" Value="1" VerticalAlignment="Center" />
+                    <Button x:Name="FixtureSizeUp" Content="+" />
+                    <Button x:Name="FixtureRotateButton" Content="Rotate" />
+                    <Button x:Name="FixtureMirrorButton" Content="Mirror L/R" />
+                    <Button x:Name="FixtureSwapButton" Content="Swap" />
+                    <Button x:Name="FixtureDeleteButton" Content="Delete" />
+                  </StackPanel>
+                </Border>
+                <Border x:Name="QuickStartCard" Classes="quick" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="18" IsVisible="False">
+                  <StackPanel Spacing="10">
+                    <TextBlock Text="Start a vehicle" FontSize="20" FontWeight="SemiBold" Foreground="#F2F4F6" />
+                    <TextBlock Classes="muted" TextWrapping="Wrap" Text="The workspace is empty. Pick one way to begin. Nothing here is a premade car." />
+                    <Button x:Name="QuickStartScratch" Content="Start From Scratch" Classes="accent big" HorizontalAlignment="Stretch" />
+                    <Button x:Name="QuickStartBlueprint" Content="Blueprint-to-Mod Wizard" Classes="big" HorizontalAlignment="Stretch" />
+                    <Button x:Name="QuickStartModel" Content="Blender-to-Mod Wizard" Classes="big" HorizontalAlignment="Stretch" />
+                    <Button x:Name="QuickStartDismiss" Content="Empty Workspace" HorizontalAlignment="Stretch" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+              </DockPanel>
+            </DockPanel>
+
+            <Border x:Name="FixturePanel" Grid.Column="2" Classes="panel" Margin="6,0,0,0" IsVisible="False">
+              <DockPanel Margin="8">
+                <TextBlock DockPanel.Dock="Top" Text="FIXTURES" Classes="header" FontSize="16" />
+                <TextBlock DockPanel.Dock="Top" Classes="muted" TextWrapping="Wrap" Text="Drag a fixture onto the car, or click one and then click the body. Mirror L/R is on for paired parts." />
+                <CheckBox x:Name="FixtureMirrorDefault" DockPanel.Dock="Top" Content="Mirror L/R" IsChecked="True" Margin="0,6" />
+                <WrapPanel x:Name="FixtureTabs" DockPanel.Dock="Top" />
+                <TextBox x:Name="FixtureSearch" DockPanel.Dock="Top" Watermark="Search fixtures" Margin="0,6" />
+                <StackPanel x:Name="FixturePager" DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6" Margin="0,6">
+                  <Button x:Name="FixturePrev" Content="Prev" />
+                  <TextBlock x:Name="FixturePageLabel" VerticalAlignment="Center" Foreground="#8B92A0" />
+                  <Button x:Name="FixtureNext" Content="Next" />
+                </StackPanel>
+                <StackPanel x:Name="WheelTuneHost" DockPanel.Dock="Bottom" IsVisible="False" Spacing="4">
+                  <TextBlock Text="Wheel Size" Classes="muted" />
+                  <Slider x:Name="WheelSizeSlider" Minimum="0.7" Maximum="1.4" Value="1" />
+                  <TextBlock Text="Wheel Offset" Classes="muted" />
+                  <Slider x:Name="WheelOffsetSlider" Minimum="-0.08" Maximum="0.12" Value="0" />
+                </StackPanel>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <WrapPanel x:Name="FixtureListBox" />
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+
+            <Border x:Name="DesignerRight" Grid.Column="2" Classes="panel" Margin="6,0,0,0">
+              <DockPanel Margin="8">
+                <TextBlock DockPanel.Dock="Top" Text="Parts" Classes="header" />
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                  <Button x:Name="RenameButton" Content="Rename" />
+                  <Button x:Name="DeleteButton" Content="Delete" />
+                  <Button x:Name="HideButton" Content="Show / Hide" />
+                </StackPanel>
+                <TreeView x:Name="HierarchyTree" Height="160" DockPanel.Dock="Top" />
+                <TextBlock DockPanel.Dock="Top" Text="Category &amp; Material" Classes="header" />
+                <ScrollViewer>
+                  <StackPanel x:Name="InspectorHost" Spacing="4" />
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+          </Grid>
+        </TabItem>
+
+        <TabItem x:Name="TabBlueprint" Header="Blueprint &amp; Import">
+          <Grid ColumnDefinitions="*,340" Margin="4">
+            <Border Classes="panel" Margin="0,0,6,0" Padding="8">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Blueprint sheet preview" Classes="header" />
+                <TextBlock DockPanel.Dock="Top" Classes="muted" TextWrapping="Wrap"
+                           Text="Import a PNG or JPG 4-view sheet. The importer splits Side (top-left), Front (top-right), Top (bottom-left), and Rear (bottom-right), then removes light watermarks with the threshold." />
+                <Image x:Name="BlueprintPreview" Stretch="Uniform" />
+              </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="panel" Padding="8">
+              <ScrollViewer>
+                <StackPanel Spacing="4">
+                  <Button x:Name="BlueprintWizardButton" Content="Blueprint-to-Mod Wizard" Classes="accent" HorizontalAlignment="Stretch" />
+                  <Button x:Name="BlenderWizardButton" Content="Blender-to-Mod Wizard" HorizontalAlignment="Stretch" />
+                  <Button x:Name="BlueprintImportAgain" Content="Import Blueprint Sheet" HorizontalAlignment="Stretch" />
+                  <Button x:Name="RedetectButton" Content="Re-detect Quadrants" HorizontalAlignment="Stretch" />
+                  <Button x:Name="ShowInteriorViewerButton" Content="Interior Reference Viewer" HorizontalAlignment="Stretch" />
+                  <StackPanel x:Name="AdvancedBlueprintPanel" Spacing="4">
+                    <TextBlock Text="Watermark threshold" Classes="muted" />
+                    <Slider x:Name="ThresholdSlider" Minimum="0.4" Maximum="0.98" Value="0.86" />
+                    <TextBlock x:Name="ThresholdLabel" Classes="muted" Text="0.86" />
+                  </StackPanel>
+                  <TextBlock Text="Calibration (millimeters)" Classes="header" />
+                  <TextBlock Classes="muted" TextWrapping="Wrap" Text="Read the printed dimensions on your sheet. Length, width, and height are required. Wheelbase is optional and draws markers on the side overlay." />
+                  <TextBlock Text="Length mm" Classes="muted" /><TextBox x:Name="LengthMmBox" Text="0" />
+                  <TextBlock Text="Width mm" Classes="muted" /><TextBox x:Name="WidthMmBox" Text="0" />
+                  <TextBlock Text="Height mm" Classes="muted" /><TextBox x:Name="HeightMmBox" Text="0" />
+                  <TextBlock Text="Wheelbase mm" Classes="muted" /><TextBox x:Name="WheelbaseMmBox" Text="0" />
+                  <Button x:Name="CalibrateButton" Content="Apply Calibration" Classes="accent" HorizontalAlignment="Stretch" />
+                  <TextBlock x:Name="CalibrationNote" Classes="muted" TextWrapping="Wrap" />
+                  <StackPanel x:Name="AdvancedCropPanel" Spacing="4">
+                    <TextBlock Text="Crop bounds (pixels)" Classes="header" />
+                    <ComboBox x:Name="CropViewBox" SelectedIndex="0" HorizontalAlignment="Stretch">
+                      <ComboBoxItem>Side</ComboBoxItem>
+                      <ComboBoxItem>Front</ComboBoxItem>
+                      <ComboBoxItem>Top</ComboBoxItem>
+                      <ComboBoxItem>Rear</ComboBoxItem>
+                    </ComboBox>
+                    <Grid ColumnDefinitions="*,*">
+                      <TextBox x:Name="CropX" Grid.Column="0" Watermark="X" Margin="1" />
+                      <TextBox x:Name="CropY" Grid.Column="1" Watermark="Y" Margin="1" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*">
+                      <TextBox x:Name="CropW" Grid.Column="0" Watermark="Width" Margin="1" />
+                      <TextBox x:Name="CropH" Grid.Column="1" Watermark="Height" Margin="1" />
+                    </Grid>
+                    <Button x:Name="ApplyCropButton" Content="Apply Crop" HorizontalAlignment="Stretch" />
+                  </StackPanel>
+                  <CheckBox x:Name="OverlayMaster" Content="Show blueprint overlays in the viewport" IsChecked="True" />
+                  <CheckBox x:Name="ShowSide" Content="Side overlay" IsChecked="True" />
+                  <CheckBox x:Name="ShowFront" Content="Front overlay" IsChecked="True" />
+                  <CheckBox x:Name="ShowTop" Content="Top overlay" IsChecked="True" />
+                  <CheckBox x:Name="ShowRear" Content="Rear overlay" IsChecked="True" />
+                  <CheckBox x:Name="FlipU" Content="Flip selected view horizontally" />
+                  <CheckBox x:Name="FlipV" Content="Flip selected view vertically" />
+                  <Button x:Name="ApplyOverlayButton" Content="Apply Overlay Options" HorizontalAlignment="Stretch" />
+                </StackPanel>
+              </ScrollViewer>
+            </Border>
+          </Grid>
+        </TabItem>
+
+        <TabItem x:Name="TabJBeam" Header="JBeam &amp; Physics">
+          <ScrollViewer Margin="4">
+            <StackPanel x:Name="JBeamHost" Spacing="6" Margin="8" />
+          </ScrollViewer>
+        </TabItem>
+        <TabItem x:Name="TabCrash" Header="Crash Lab">
+          <ScrollViewer Margin="4">
+            <StackPanel x:Name="CrashHost" Spacing="6" Margin="8" />
+          </ScrollViewer>
+        </TabItem>
+        <TabItem x:Name="TabExport" Header="Mod Exporter">
+          <ScrollViewer Margin="4">
+            <StackPanel x:Name="ExportHost" Spacing="6" Margin="8" />
+          </ScrollViewer>
+        </TabItem>
+        <TabItem x:Name="TabEngine" Header="Engine &amp; Mechanical">
+          <ScrollViewer Margin="4">
+            <StackPanel x:Name="EngineHost" Spacing="6" Margin="8" />
+          </ScrollViewer>
+        </TabItem>
+        <TabItem x:Name="TabAircraft" Header="Aircraft &amp; Specialized">
+          <ScrollViewer Margin="4">
+            <StackPanel x:Name="AircraftHost" Spacing="6" Margin="8" />
+          </ScrollViewer>
+        </TabItem>
+        <TabItem x:Name="TabMap" Header="Map Creator">
+          <Grid ColumnDefinitions="340,*" Margin="4">
+            <Border Classes="panel" Margin="0,0,6,0">
+              <ScrollViewer>
+                <StackPanel x:Name="MapCreatorHost" Spacing="6" Margin="8" />
+              </ScrollViewer>
+            </Border>
+            <Grid x:Name="MapViewportHost" Grid.Column="1" />
+          </Grid>
+        </TabItem>
+
+        <TabItem x:Name="TabInspector" Header="Component Inspector">
+          <Grid ColumnDefinitions="280,*" Margin="4">
+            <Border Classes="panel" Margin="0,0,6,0" Padding="8">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Components" Classes="header" />
+                <Button x:Name="ClassifyAllButton" DockPanel.Dock="Top" Content="Auto-classify All" Classes="accent" HorizontalAlignment="Stretch" />
+                <ListBox x:Name="ComponentList" />
+              </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="panel" Padding="8">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Full component properties" Classes="header" />
+                <TextBlock DockPanel.Dock="Top" Classes="muted" TextWrapping="Wrap"
+                           Text="Categories store BeamNG metadata only. They never insert a premade mesh. Change the category to override the classifier." />
+                <ScrollViewer>
+                  <StackPanel x:Name="FullInspectorHost" Spacing="4" />
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+          </Grid>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+
+    <Border x:Name="HomeHub" Background="#111317" IsVisible="False">
+      <DockPanel>
+        <Grid DockPanel.Dock="Top" Margin="22,16" ColumnDefinitions="*,Auto,*">
+          <Button x:Name="HomeSettingsButton" Classes="pill" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="⚙" Foreground="#FF6B1A" FontSize="14" VerticalAlignment="Center" />
+              <TextBlock Text="SETTINGS" FontWeight="Bold" />
+            </StackPanel>
+          </Button>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <Canvas Width="22" Height="20" VerticalAlignment="Center">
+              <Line StartPoint="11,3" EndPoint="3,17" Stroke="#FF6B1A" StrokeThickness="1.6" />
+              <Line StartPoint="11,3" EndPoint="19,17" Stroke="#FF6B1A" StrokeThickness="1.6" />
+              <Line StartPoint="3,17" EndPoint="19,17" Stroke="#FF6B1A" StrokeThickness="1.6" />
+              <Ellipse Canvas.Left="8" Canvas.Top="0" Width="6" Height="6" Fill="#FF6B1A" />
+              <Ellipse Canvas.Left="0" Canvas.Top="14" Width="6" Height="6" Fill="#FF6B1A" />
+              <Ellipse Canvas.Left="16" Canvas.Top="14" Width="6" Height="6" Fill="#FF6B1A" />
+            </Canvas>
+            <TextBlock Text="BEAMNG" Foreground="#FF6B1A" FontWeight="Bold" FontSize="20" LetterSpacing="1.4" VerticalAlignment="Center" />
+            <TextBlock Text="MOD STUDIO" Foreground="#F3F5F8" FontWeight="Bold" FontSize="20" LetterSpacing="1.4" VerticalAlignment="Center" />
+          </StackPanel>
+          <Button x:Name="ModsButton" Grid.Column="2" Classes="pill" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Fill="#FF6B1A" Width="14" Height="12" Stretch="Uniform" Data="M1,3 H6 L8,5 H15 V13 H1 Z" />
+              <TextBlock Text="MODS" FontWeight="Bold" />
+            </StackPanel>
+          </Button>
+        </Grid>
+        <Border Classes="sheet" Margin="48,12,48,28">
+        <StackPanel Width="520" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+          <Button x:Name="HomeArtist" Classes="homerow">
+            <Grid ColumnDefinitions="28,*,20">
+              <Path Fill="#FF6B1A" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Data="M8,1 L15,5 V12 L8,16 L1,12 V5 Z M8,3.2 L3.2,6 V11 L8,13.8 L12.8,11 V6 Z" />
+              <TextBlock Grid.Column="1" Text="IMPORT ARTIST 3D CAR (200-HOUR QUALITY)" FontWeight="Bold" LetterSpacing="0.6" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="›" Foreground="#8B92A0" FontSize="20" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button x:Name="HomeAutomation" Classes="homerow">
+            <Grid ColumnDefinitions="28,*,20">
+              <Path Fill="#FF6B1A" Width="18" Height="14" Stretch="Uniform" VerticalAlignment="Center" Data="M2,8 H4 L6,4 H13 L15,8 H17 V11 H15.2 A2,2 0 1 1 11.2,11 H7.8 A2,2 0 1 1 3.8,11 H2 Z" />
+              <TextBlock Grid.Column="1" Text="AUTOMATION STYLE (BEAMNG BODIES &amp; FIXTURES)" FontWeight="Bold" LetterSpacing="0.6" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="›" Foreground="#8B92A0" FontSize="20" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button x:Name="HomeBlender" Classes="homerow" IsVisible="False">
+            <Grid ColumnDefinitions="28,*,20">
+              <Path Fill="#FF6B1A" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Data="M8,1 L15,5 V12 L8,16 L1,12 V5 Z M8,3.2 L3.2,6 V11 L8,13.8 L12.8,11 V6 Z" />
+              <TextBlock Grid.Column="1" Text="UPLOAD FROM BLENDER" FontWeight="Bold" LetterSpacing="1" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="›" Foreground="#8B92A0" FontSize="20" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button x:Name="HomeScratch" Classes="homerow">
+            <Grid ColumnDefinitions="28,*,Auto,20">
+              <Path Fill="#FF6B1A" Width="16" Height="14" Stretch="Uniform" VerticalAlignment="Center" Data="M8,1 L15,14 H1 Z" />
+              <TextBlock Grid.Column="1" Text="START FROM SCRATCH" FontWeight="Bold" LetterSpacing="1" VerticalAlignment="Center" />
+              <Border Grid.Column="2" Background="#3A2418" CornerRadius="8" Padding="8,2" Margin="8,0" VerticalAlignment="Center">
+                <TextBlock Text="HARDEST" Foreground="#FF6B1A" FontSize="10" FontWeight="Bold" />
+              </Border>
+              <TextBlock Grid.Column="3" Text="›" Foreground="#8B92A0" FontSize="20" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button x:Name="HomeMapCreator" Classes="homerow">
+            <Grid ColumnDefinitions="28,*,20">
+              <Path Fill="#FF6B1A" Width="16" Height="14" Stretch="Uniform" VerticalAlignment="Center" Data="M1,2 H6 L8,4 H15 V13 H1 Z M3,6 H13 V7.4 H3 Z M3,9 H10 V10.4 H3 Z" />
+              <TextBlock Grid.Column="1" Text="CREATE A MAP" FontWeight="Bold" LetterSpacing="1" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="›" Foreground="#8B92A0" FontSize="20" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button x:Name="HomeAircraft" Classes="homerow">
+            <Grid ColumnDefinitions="28,*,20">
+              <Path Fill="#FF6B1A" Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" Data="M8,1 L9.4,6 H15 L10.2,9 L12,15 L8,12 L4,15 L5.8,9 L1,6 H6.6 Z" />
+              <TextBlock Grid.Column="1" Text="AIRCRAFT CREATION" FontWeight="Bold" LetterSpacing="1" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="›" Foreground="#8B92A0" FontSize="20" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button x:Name="HomeBlueprint" Classes="homerow">
+            <Grid ColumnDefinitions="28,*,20">
+              <Path Fill="#FF6B1A" Width="14" Height="16" Stretch="Uniform" VerticalAlignment="Center" Data="M2,1 H10 L14,5 V16 H2 Z M10,1 V5 H14" />
+              <TextBlock Grid.Column="1" Text="PHOTO / BLUEPRINT TO 3D (BETA)" FontWeight="Bold" LetterSpacing="0.6" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="›" Foreground="#8B92A0" FontSize="20" VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+          <Button x:Name="HomeOpenProject" Content="Open Saved Project" IsVisible="False" />
+        </StackPanel>
+        </Border>
+      </DockPanel>
+    </Border>
+
+    <Border x:Name="BlenderProgressOverlay" Background="#CC111317" IsVisible="False">
+      <Border Classes="sheet" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="22">
+        <StackPanel Spacing="10">
+          <TextBlock Text="BLENDER 4.5 LTS" FontWeight="Bold" FontSize="18" Foreground="#F3F5F8" LetterSpacing="1" />
+          <ProgressBar x:Name="BlenderProgressBar" Minimum="0" Maximum="100" Height="10" />
+          <TextBlock x:Name="BlenderProgressStatus" Foreground="White" TextWrapping="Wrap" Text="Preparing Blender..." />
+        </StackPanel>
+      </Border>
+    </Border>
+
+    <Border x:Name="SettingsOverlay" Background="#CC111317" IsVisible="False">
+      <Border Classes="sheet" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <TextBlock Text="SETTINGS" FontWeight="Bold" FontSize="18" Foreground="#F3F5F8" LetterSpacing="1" />
+          <TextBlock Text="MODE" Classes="muted" />
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="SettingsSimple" Content="SIMPLE" Classes="pill" />
+            <Button x:Name="SettingsAdvanced" Content="ADVANCED" Classes="pill" />
+            <Button x:Name="SettingsExpert" Content="EXPERT" Classes="pill" />
+          </StackPanel>
+          <TextBlock Text="BEAMNG.DRIVE FOLDER" Classes="muted" />
+          <TextBox x:Name="SettingsBeamNGPath" Watermark="Detected from every Steam library and drive" />
+          <Button x:Name="SettingsBrowseBeamNG" Content="CHOOSE BEAMNG.DRIVE FOLDER" Classes="pill" HorizontalAlignment="Left" />
+          <TextBlock Text="BEAMNG.DRIVE MODS FOLDER" Classes="muted" />
+          <TextBox x:Name="SettingsModsPath" Watermark="Detected automatically when BeamNG is installed" />
+          <Button x:Name="SettingsBrowseMods" Content="CHOOSE MODS FOLDER" Classes="pill" HorizontalAlignment="Left" />
+          <CheckBox x:Name="SettingsIncludeMechanical" Content="Include Undercarriage/Mechanical" Foreground="#F3F5F8" />
+          <Button x:Name="SettingsReplayTutorial" Content="REPLAY FIRST-LAUNCH TUTORIAL" Classes="pill" HorizontalAlignment="Left" />
+          <Button x:Name="SettingsClose" Content="DONE" Classes="accent" HorizontalAlignment="Right" />
+        </StackPanel>
+      </Border>
+    </Border>
+
+    <Border x:Name="ModsOverlay" Background="#CC111317" IsVisible="False">
+      <Border Classes="sheet" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="12">
+          <TextBlock Text="MODS" FontWeight="Bold" FontSize="18" Foreground="#F3F5F8" LetterSpacing="1" />
+          <TextBlock Classes="muted" TextWrapping="Wrap" Text="Open a saved studio project, or open the BeamNG mods folder that receives exported zips." />
+          <Button x:Name="ModsOpenProject" Content="OPEN SAVED PROJECT (.BMSPROJ)" Classes="homerow" />
+          <Button x:Name="ModsOpenFolder" Content="OPEN BEAMNG MODS FOLDER" Classes="homerow" />
+          <Button x:Name="ModsFromBeamNG" Content="FROM MY BEAMNG.DRIVE" Classes="homerow" />
+          <Button x:Name="ModsBrowseBeamNG" Content="CHOOSE BEAMNG.DRIVE FOLDER" Classes="homerow" />
+          <Button x:Name="ModsFreeLibrary" Content="FREE 3D CAR LIBRARY" Classes="homerow" />
+          <Button x:Name="ModsClose" Content="CLOSE" Classes="accent" HorizontalAlignment="Right" />
+        </StackPanel>
+      </Border>
+    </Border>
+
+    <Border x:Name="TutorialOverlay" IsVisible="False" Background="#CC101214">
+      <Border Classes="tutorial" Width="640" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="22">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="TutorialSkip" Content="Skip" />
+            <Button x:Name="TutorialBack" Content="Back" />
+            <Button x:Name="TutorialNext" Content="Next" Classes="accent" />
+            <Button x:Name="TutorialStart" Content="Start Building" Classes="accent" IsVisible="False" />
+          </StackPanel>
+          <StackPanel Spacing="8">
+            <TextBlock x:Name="TutorialStepLabel" Classes="muted" Text="Step 1 of 5" />
+            <TextBlock x:Name="TutorialTitle" FontSize="22" FontWeight="SemiBold" Foreground="#F4F6F8" TextWrapping="Wrap" />
+            <TextBlock x:Name="TutorialBody" Foreground="#D5DBE1" TextWrapping="Wrap" FontSize="14" LineHeight="22" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Border>
+  </Grid>
+</Window>
