@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BMS.Viewport</RootNamespace>
+    <AssemblyName>BMS.Viewport</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Authors>Trey Hartle</Authors>
+    <Company>NTFZ Games / Trey Hartle</Company>
+    <Product>BeamNG Mod Studio</Product>
+    <Copyright>Copyright (c) 2026 Trey Hartle (NTFZ Games). All Rights Reserved.</Copyright>
+    <Description>Avalonia 3D viewport with Silk.NET OpenGL and a software projection fallback.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Silk.NET.OpenGL" Version="2.23.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="2.1.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BMS.Core\BMS.Core.csproj" />
+    <ProjectReference Include="..\BMS.Geometry\BMS.Geometry.csproj" />
+    <ProjectReference Include="..\BMS.Blueprint\BMS.Blueprint.csproj" />
+    <ProjectReference Include="..\BMS.JBeam\BMS.JBeam.csproj" />
+    <ProjectReference Include="..\BMS.Map\BMS.Map.csproj" />
+  </ItemGroup>
+</Project>

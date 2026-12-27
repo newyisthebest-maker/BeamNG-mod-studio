@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BMS.Core</RootNamespace>
+    <AssemblyName>BMS.Core</AssemblyName>
+    <Authors>Trey Hartle</Authors>
+    <Company>NTFZ Games / Trey Hartle</Company>
+    <Product>BeamNG Mod Studio</Product>
+    <Copyright>Copyright (c) 2026 Trey Hartle (NTFZ Games). All Rights Reserved.</Copyright>
+    <Description>Project document, scene graph, .bmsproj persistence, undo/redo, recovery, settings, and the local unrestricted license.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BMS.Geometry\BMS.Geometry.csproj" />
+    <ProjectReference Include="..\BMS.Blueprint\BMS.Blueprint.csproj" />
+    <ProjectReference Include="..\BMS.Components\BMS.Components.csproj" />
+    <ProjectReference Include="..\BMS.JBeam\BMS.JBeam.csproj" />
+    <ProjectReference Include="..\BMS.Map\BMS.Map.csproj" />
+  </ItemGroup>
+</Project>

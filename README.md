@@ -131,6 +131,16 @@ Please don't start contributing or modifying the project without getting in cont
 
 ---
 
+## LICENSE & OWNERSHIP
+
+Copyright (c) 2026 Trey Hartle (NTFZ Games). All Rights Reserved.
+
+This software is proprietary and source-available: you may view the code and run official builds, but you may **not** copy, redistribute, rebrand, resell, or publish derivative works without written permission from Trey Hartle (`Newyisthebest@gmail.com`).
+
+See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+---
+
 ## DISCLAIMER
 
 This is an independent community project and is not officially affiliated with, endorsed by, or associated with BeamNG GmbH or BeamNG.drive.
