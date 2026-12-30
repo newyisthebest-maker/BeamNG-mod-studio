@@ -157,7 +157,7 @@ Whether you're here to experiment, create something cool, or help improve the pr
 
 ## CONTRIBUTOR STATUS
 
-> **CURRENT WORKFLOW: Idle**
+> **CURRENT WORKFLOW: active**
 >
 > **IDLE = FREE TO WORK**
 >
